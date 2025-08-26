@@ -1,0 +1,36 @@
+# Values for parent chart
+nameOverride: ''
+fullnameOverride: false
+
+# Values for postgres deployment
+postgresql:
+  storage: 1Gi
+  auth:
+    database: practice-db # required
+    username: username
+    password: password
+  service:
+    type: ClusterIP
+    port: 5432 # default 5432
+
+# Values for redis deployment
+redis:
+  image: redis:7.2
+  service:
+    type: ClusterIP
+    port: 6379 # default 6379
+
+favorite:
+  food: some-food
+  drink: cold-coffee
+
+# Global values accessible by all charts by something like .Values.global.key
+#
+# Overriding Values for `postgresql` sub-chart
+global:
+  key: value
+
+# Overriding Values for `kubernetes-dashboard` sub-chart
+kubernetes-dashboard:
+  enableSkipLogin: true
+  enableInsecureLogin: true

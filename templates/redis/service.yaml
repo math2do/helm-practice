@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "practice.fullname" . }}-redis
+  labels:
+    app: {{ include "practice.name" . }}
+spec:
+  type: {{ .Values.redis.service.type }}
+  selector:
+    app: {{ include "practice.fullname" . }}-redis
+  ports:
+    - name: redis
+      port: {{ default 6379 .Values.redis.service.port }}
+      targetPort: {{ default 6379 .Values.redis.service.port }}
